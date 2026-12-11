@@ -23,6 +23,16 @@
 <meta name="theme-color" content="#080d1c"><meta name="description" content="FF Sensi Pro - Free Fire sensitivity recommendations for your phone.">
 <style>
 :root{color-scheme:dark;--bg:#080d1c;--panel:#121a30;--line:#2a3655;--text:#edf4ff;--muted:#9aaaca;--cyan:#35e5f5;--purple:#a46aff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#152c51 0%,transparent 45%),radial-gradient(ellipse at 90% 10%,#291b4c 0%,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}.wrap{width:min(940px,92%);margin:auto}header{border-bottom:1px solid #ffffff18;padding:20px 0}.brand{font-weight:900;font-size:1.3rem;letter-spacing:.08em}.brand span,.accent{color:var(--cyan)}.hero{text-align:center;padding:58px 0 30px}.eyebrow{font-size:.8rem;letter-spacing:.22em;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;margin:12px 0;background:linear-gradient(90deg,#fff,var(--cyan),var(--purple));background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:570px;margin:16px auto}.panel{background:#121a30e8;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);box-shadow:0 20px 70px #0005;margin:24px 0}.panel h2{font-size:1.25rem;margin:0 0 22px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}label{display:block;color:#cbd8f0;font-size:.9rem;font-weight:650;margin-bottom:7px}input,select{width:100%;background:#0b1326;border:1px solid #344463;color:#fff;border-radius:11px;padding:13px 14px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #35e5f51a}button{border:0;border-radius:12px;padding:15px 22px;font:inherit;font-weight:850;cursor:pointer}button.primary{width:100%;margin-top:24px;color:#06121e;background:linear-gradient(100deg,var(--cyan),#8a79ff);box-shadow:0 8px 26px #35e5f522}button.secondary{background:#273654;color:#fff;border:1px solid #435578}.note{color:var(--muted);font-size:.83rem}.hidden{display:none}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.metric{background:#0a1429;border:1px solid #263c5b;border-radius:13px;padding:16px}.metric-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:11px}.metric strong{font-size:1.2rem;color:var(--cyan)}.track{height:7px;border-radius:50px;background:#2a3855;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));border-radius:50px}.actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}.topnav{display:flex;align-items:center;justify-content:space-between;gap:14px}.navlinks{display:flex;gap:10px}.navlinks a{color:#edf4ff;text-decoration:none;padding:9px 14px;border:1px solid #344463;border-radius:10px;font-weight:700}.navlinks a:hover{border-color:var(--cyan)}footer{text-align:center;color:#8495b6;padding:30px 0 50px;font-size:.85rem}@media(max-width:620px){.fields,.results{grid-template-columns:1fr}.hero{padding-top:40px}.panel{border-radius:16px}}
+.content-section{background:#101a30;border:1px solid #2a3655;border-radius:18px;padding:clamp(20px,4vw,30px);margin:24px 0;color:#dce7fa}
+.content-section h2{color:#fff;font-size:1.45rem;margin:0 0 14px}
+.content-section h3{color:var(--cyan);font-size:1.05rem;margin:22px 0 8px}
+.content-section p,.content-section li{color:#b9c8e2;line-height:1.75}
+.content-section ul,.content-section ol{padding-left:22px}
+.content-section a{color:var(--cyan)}
+.faq-item{padding:14px 0;border-top:1px solid #2a3655}
+.faq-item h3{margin:0 0 7px}
+.faq-item p{margin:0}
+@media(max-width:620px){.fields,.results{grid-template-columns:1fr}.hero{padding-top:40px}.panel{border-radius:16px}}
 
 .loading{margin-top:20px;background:#0a1429;border:1px solid #263c5b;border-radius:13px;padding:18px}
 .loading-title{font-weight:750;margin-bottom:12px;color:var(--cyan)}
@@ -79,6 +89,53 @@
 <p class="note" id="unlockHint">Tap Follow on TikTok first, then return to unlock.</p>
 </section>
 <section class="panel hidden" id="output" aria-live="polite"><h2>🎯 Your Recommended Settings</h2><p id="deviceLabel" class="note"></p><div id="results" class="results"></div><div class="actions"><button id="copy" class="secondary" type="button">📋 Copy All Settings</button></div><p class="note">Fire Button Size is a percentage. DPI is optional; changing system display density can affect your entire phone. Test gradually in training mode.</p></section>
+<section class="content-section" aria-labelledby="how-title">
+<h2 id="how-title">How the Free Fire Sensitivity Generator Works</h2>
+<p>FF Sensi Pro is a free tool that creates a suggested starting sensitivity profile from the device details and play style you enter. Choose your phone brand and model, select the available memory and screen refresh-rate options, and choose the way you usually play. The generator then returns a set of values to test in Free Fire.</p>
+<p>The result is a recommendation, not a measurement of your phone and not a promise of more headshots, higher rank, or better aim. Two players using the same phone may prefer different controls because grip, screen size, finger placement, HUD layout, and personal habits all affect comfort.</p>
+<h3>Settings included in your result</h3>
+<ul>
+<li><strong>General:</strong> the main camera movement and aiming sensitivity when you are not using a scope.</li>
+<li><strong>Red Dot:</strong> a starting value for aiming with a red-dot sight.</li>
+<li><strong>2X Scope and 4X Scope:</strong> separate starting values for the corresponding magnification levels.</li>
+<li><strong>Sniper Scope:</strong> a value intended to give you a more controlled starting point when using a sniper scope.</li>
+<li><strong>Free Look:</strong> a setting for looking around without changing your direction of movement.</li>
+<li><strong>Fire Button Size:</strong> a suggested on-screen button size, expressed as a percentage.</li>
+<li><strong>DPI:</strong> an optional Android display-density suggestion. It is not an in-game sensitivity setting and is not available as a recommendation for iPhone.</li>
+</ul>
+<h3>How to test and adjust your sensitivity</h3>
+<ol>
+<li>Generate a profile using the phone you actually play on.</li>
+<li>Enter the values in the matching Free Fire settings. Check the game's current sensitivity scale before copying values.</li>
+<li>Visit Training mode and test camera movement, red-dot tracking, scope control, and your fire button placement.</li>
+<li>If your aim moves past the target too easily, lower the relevant value a little. If it feels slow to follow a moving target, raise it gradually.</li>
+<li>Change one or two settings at a time and play several rounds before deciding whether the change helped.</li>
+</ol>
+<p>Game updates can change controls or sensitivity ranges. If a setting in your version of Free Fire uses a different scale, follow the scale shown in your game rather than assuming that a recommendation will transfer perfectly.</p>
+</section>
+<section class="content-section" aria-labelledby="device-title">
+<h2 id="device-title">Choosing Device Details</h2>
+<p>For a useful starting recommendation, enter the correct phone brand and model. The RAM and refresh-rate selections are additional context; they do not tell the generator everything about a device's performance. Actual gameplay can also depend on graphics settings, heat, battery level, background apps, operating-system updates, and network conditions.</p>
+<h3>Why the same sensitivity may feel different</h3>
+<p>Screen dimensions, touch response, frame rate stability, and the way you hold your phone can all affect how quickly your crosshair moves. A value that feels comfortable on one phone may feel too fast or too slow on another. Treat generated values as a baseline and adjust them in small steps.</p>
+<h3>About DPI</h3>
+<p>DPI or display density is an optional Android system setting, not a universal Free Fire performance booster. Changing display density may affect the size and layout of items across your phone. You do not need to change it to use the sensitivity generator. If you are unfamiliar with Android developer settings, leave DPI unchanged.</p>
+</section>
+<section class="content-section" aria-labelledby="about-tool-title">
+<h2 id="about-tool-title">About FF Sensi Pro</h2>
+<p>FF Sensi Pro is an independent fan-made utility. It is not affiliated with, endorsed by, or sponsored by Garena. Free Fire and related marks belong to their respective owners. The tool provides general recommendations for entertainment and personal experimentation; it does not access your game account, change game files, or guarantee gameplay results.</p>
+<p>We aim to make sensitivity settings easier to explore while being clear about the limits of automated recommendations. Read our <a href="/about.html">About Us</a> page to learn more, or use the <a href="/contact.html">Contact Us</a> page to send feedback about the website.</p>
+</section>
+<section class="content-section" aria-labelledby="faq-title">
+<h2 id="faq-title">Frequently Asked Questions</h2>
+<div class="faq-item"><h3>Are these settings guaranteed to give headshots?</h3><p>No. The generator provides a starting profile only. Aim and accuracy depend on practice, game conditions, HUD layout, and personal preference.</p></div>
+<div class="faq-item"><h3>Can I use the generator on Android and iPhone?</h3><p>Yes. Select your phone brand and model. DPI is optional and is not suggested for iPhone.</p></div>
+<div class="faq-item"><h3>Why should I enter my exact phone model?</h3><p>Device details help describe the phone you use and provide context for the recommendation. If your exact model is not listed, enter its correct model name if the form accepts it.</p></div>
+<div class="faq-item"><h3>What should I do if the sensitivity feels too fast?</h3><p>Lower the relevant value slightly and test again in Training mode. Avoid changing every setting at once.</p></div>
+<div class="faq-item"><h3>Does FF Sensi Pro change settings inside Free Fire?</h3><p>No. The website only displays suggested values. You must enter and adjust them yourself in the game.</p></div>
+<div class="faq-item"><h3>Is FF Sensi Pro an official Garena website?</h3><p>No. FF Sensi Pro is an independent fan-made website and is not affiliated with Garena.</p></div>
+</section>
+
 </main>
 
 <footer>

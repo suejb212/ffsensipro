@@ -48,7 +48,7 @@
 .sensi-unlock{width:100%;margin-top:15px;background:#273654;color:white;border:1px solid #435578}
 .sensi-unlock:disabled{opacity:.5;cursor:not-allowed}
 
-/* Footer links — new */
+/* Footer links */
 .footer-links{
   display:flex;
   justify-content:center;
@@ -66,29 +66,182 @@
   text-decoration:underline;
 }
 .footer-copy{margin:0}
+
+/* STSUEJB Creator Footer */
+.creator-footer{
+  margin-top:22px;
+  padding-top:22px;
+  border-top:1px solid #2a3655;
+  text-align:center;
+}
+.social-icons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:17px;
+  margin:0 0 17px;
+}
+.social-icons a{
+  width:40px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #344463;
+  border-radius:50%;
+  background:#121a30;
+  color:#edf4ff;
+  transition:all .2s ease;
+}
+.social-icons a:hover{
+  transform:translateY(-3px);
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+.social-icons svg{
+  width:19px;
+  height:19px;
+  fill:currentColor;
+}
+.made-by{
+  color:#edf4ff;
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:.95rem;
+}
+.creator-title{
+  color:var(--cyan);
+  font-size:.75rem;
+  font-weight:850;
+  letter-spacing:2px;
+  margin-top:4px;
+}
+.creator-footer .footer-copy{margin-top:13px}
 </style>
 </head>
+
 <body>
-<header><div class="wrap topnav"><div class="brand">⚡ FF <span>SENSI PRO</span></div><nav class="navlinks" aria-label="Main navigation"><a href="/">Home</a></nav></div></header>
+<header>
+  <div class="wrap topnav">
+    <div class="brand">⚡ FF <span>SENSI PRO</span></div>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
 <main class="wrap">
-<section class="hero"><div class="eyebrow">FREE FIRE SETTINGS TOOL</div><h1>Find Your Perfect <span class="accent">Sensi Generator</span></h1><p>Get a starting sensitivity setup tailored to your phone and play style. Adjust in-game for your own comfort.</p></section>
-<section class="panel"><h2>📱 Device & Play Style</h2><form id="generator"><div class="fields">
-<div><label for="brand">Phone Brand</label><select id="brand" required><option value="">Select your brand</option><option>Samsung</option><option>Apple iPhone</option><option>Xiaomi</option><option>Redmi</option><option>POCO</option><option>OPPO</option><option>Realme</option><option>Vivo</option><option>OnePlus</option><option>Huawei</option><option>Infinix</option><option>Tecno</option><option>Motorola</option><option>Other</option></select></div>
-<div><label for="model">Phone Model</label><input id="model" placeholder="e.g. iPhone 15 Pro Max" maxlength="80" list="modelSuggestions" required autocomplete="off"><datalist id="modelSuggestions"></datalist><p id="modelError" class="note hidden" role="alert" style="color:#ff9aa8;margin:6px 0 0"></p></div>
-<div><label for="ram">RAM</label><select id="ram"><option value="2">2 GB</option><option value="3">3 GB</option><option value="4" selected>4 GB</option><option value="6">6 GB</option><option value="8">8 GB</option><option value="12">12 GB</option><option value="16">16 GB+</option></select></div>
-<div><label for="hz">Refresh Rate</label><select id="hz"><option value="60">60 Hz</option><option value="90">90 Hz</option><option value="120">120 Hz</option><option value="144">144 Hz+</option></select></div>
-<div><label for="style">Play Style</label><select id="style"><option value="balanced">Balanced</option><option value="rush">Rush Player</option><option value="headshot">One Tap / Headshot</option><option value="sniper">Sniper</option></select></div>
-<div><label for="scale">Sensitivity Scale</label><select id="scale"><option value="200">0–200</option><option value="100">0–100</option></select></div>
-</div><button class="primary" type="submit">⚡ GENERATE SENSITIVITY</button></form><div id="loading" class="loading hidden" role="status" aria-live="polite"><div id="loadingTitle" class="loading-title">Finding your sensitivity...</div><div class="loading-track"><div id="loadingFill" class="loading-fill"></div></div><div class="loading-meta"><span id="loadingStep">Analyzing device...</span><strong id="loadingPercent">0%</strong></div></div><p class="note">Personalized starting recommendations based on your device details and play style. Adjust them in-game for your comfort.</p></section>
-<section class="panel sensi-lock hidden" id="sensiLock" aria-live="polite">
-<div style="font-size:55px">🔒</div><h2>SENSI LOCKED</h2>
-<p id="sensiLockDevice">Your Free Sensi is ready!</p>
-<p>Visit our TikTok profile, then return to unlock your settings.</p>
-<a id="tiktokFollow" class="tiktok-follow" href="https://www.tiktok.com/@ff.suejb" target="_blank" rel="noopener noreferrer">♪ FOLLOW ON TIKTOK</a>
-<button id="unlockSensi" class="sensi-unlock" type="button" disabled>🔒 UNLOCK SENSI</button>
-<p class="note" id="unlockHint">Tap Follow on TikTok first, then return to unlock.</p>
+
+<section class="hero">
+  <div class="eyebrow">FREE FIRE SETTINGS TOOL</div>
+  <h1>Find Your Perfect <span class="accent">Sensi Generator</span></h1>
+  <p>Get a starting sensitivity setup tailored to your phone and play style. Adjust in-game for your own comfort.</p>
 </section>
-<section class="panel hidden" id="output" aria-live="polite"><h2>🎯 Your Recommended Settings</h2><p id="deviceLabel" class="note"></p><div id="results" class="results"></div><div class="actions"><button id="copy" class="secondary" type="button">📋 Copy All Settings</button></div><p class="note">Fire Button Size is a percentage. DPI is optional; changing system display density can affect your entire phone. Test gradually in training mode.</p></section>
+
+<section class="panel">
+  <h2>📱 Device & Play Style</h2>
+  <form id="generator">
+    <div class="fields">
+      <div>
+        <label for="brand">Phone Brand</label>
+        <select id="brand" required>
+          <option value="">Select your brand</option>
+          <option>Samsung</option>
+          <option>Apple iPhone</option>
+          <option>Xiaomi</option>
+          <option>Redmi</option>
+          <option>POCO</option>
+          <option>OPPO</option>
+          <option>Realme</option>
+          <option>Vivo</option>
+          <option>OnePlus</option>
+          <option>Huawei</option>
+          <option>Infinix</option>
+          <option>Tecno</option>
+          <option>Motorola</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="model">Phone Model</label>
+        <input id="model" placeholder="e.g. iPhone 15 Pro Max" maxlength="80" list="modelSuggestions" required autocomplete="off">
+        <datalist id="modelSuggestions"></datalist>
+        <p id="modelError" class="note hidden" role="alert" style="color:#ff9aa8;margin:6px 0 0"></p>
+      </div>
+      <div>
+        <label for="ram">RAM</label>
+        <select id="ram">
+          <option value="2">2 GB</option>
+          <option value="3">3 GB</option>
+          <option value="4" selected>4 GB</option>
+          <option value="6">6 GB</option>
+          <option value="8">8 GB</option>
+          <option value="12">12 GB</option>
+          <option value="16">16 GB+</option>
+        </select>
+      </div>
+      <div>
+        <label for="hz">Refresh Rate</label>
+        <select id="hz">
+          <option value="60">60 Hz</option>
+          <option value="90">90 Hz</option>
+          <option value="120">120 Hz</option>
+          <option value="144">144 Hz+</option>
+        </select>
+      </div>
+      <div>
+        <label for="style">Play Style</label>
+        <select id="style">
+          <option value="balanced">Balanced</option>
+          <option value="rush">Rush Player</option>
+          <option value="headshot">One Tap / Headshot</option>
+          <option value="sniper">Sniper</option>
+        </select>
+      </div>
+      <div>
+        <label for="scale">Sensitivity Scale</label>
+        <select id="scale">
+          <option value="200">0–200</option>
+          <option value="100">0–100</option>
+        </select>
+      </div>
+    </div>
+    <button class="primary" type="submit">⚡ GENERATE SENSITIVITY</button>
+  </form>
+
+  <div id="loading" class="loading hidden" role="status" aria-live="polite">
+    <div id="loadingTitle" class="loading-title">Finding your sensitivity...</div>
+    <div class="loading-track">
+      <div id="loadingFill" class="loading-fill"></div>
+    </div>
+    <div class="loading-meta">
+      <span id="loadingStep">Analyzing device...</span>
+      <strong id="loadingPercent">0%</strong>
+    </div>
+  </div>
+  <p class="note">Personalized starting recommendations based on your device details and play style. Adjust them in-game for your comfort.</p>
+</section>
+
+<section class="panel sensi-lock hidden" id="sensiLock" aria-live="polite">
+  <div style="font-size:55px">🔒</div>
+  <h2>SENSI LOCKED</h2>
+  <p id="sensiLockDevice">Your Free Sensi is ready!</p>
+  <p>Visit our TikTok profile, then return to unlock your settings.</p>
+  <a id="tiktokFollow" class="tiktok-follow" href="https://www.tiktok.com/@ff.suejb" target="_blank" rel="noopener noreferrer">♪ FOLLOW ON TIKTOK</a>
+  <button id="unlockSensi" class="sensi-unlock" type="button" disabled>🔒 UNLOCK SENSI</button>
+  <p class="note" id="unlockHint">Tap Follow on TikTok first, then return to unlock.</p>
+</section>
+
+<section class="panel hidden" id="output" aria-live="polite">
+  <h2>🎯 Your Recommended Settings</h2>
+  <p id="deviceLabel" class="note"></p>
+  <div id="results" class="results"></div>
+  <div class="actions">
+    <button id="copy" class="secondary" type="button">📋 Copy All Settings</button>
+  </div>
+  <p class="note">Fire Button Size is a percentage. DPI is optional; changing system display density can affect your entire phone. Test gradually in training mode.</p>
+</section>
+
 <section class="content-section" aria-labelledby="how-title">
 <h2 id="how-title">How the Free Fire Sensitivity Generator Works</h2>
 <p>FF Sensi Pro is a free tool that creates a suggested starting sensitivity profile from the device details and play style you enter. Choose your phone brand and model, select the available memory and screen refresh-rate options, and choose the way you usually play. The generator then returns a set of values to test in Free Fire.</p>
@@ -113,6 +266,7 @@
 </ol>
 <p>Game updates can change controls or sensitivity ranges. If a setting in your version of Free Fire uses a different scale, follow the scale shown in your game rather than assuming that a recommendation will transfer perfectly.</p>
 </section>
+
 <section class="content-section" aria-labelledby="device-title">
 <h2 id="device-title">Choosing Device Details</h2>
 <p>For a useful starting recommendation, enter the correct phone brand and model. The RAM and refresh-rate selections are additional context; they do not tell the generator everything about a device's performance. Actual gameplay can also depend on graphics settings, heat, battery level, background apps, operating-system updates, and network conditions.</p>
@@ -121,11 +275,13 @@
 <h3>About DPI</h3>
 <p>DPI or display density is an optional Android system setting, not a universal Free Fire performance booster. Changing display density may affect the size and layout of items across your phone. You do not need to change it to use the sensitivity generator. If you are unfamiliar with Android developer settings, leave DPI unchanged.</p>
 </section>
+
 <section class="content-section" aria-labelledby="about-tool-title">
 <h2 id="about-tool-title">About FF Sensi Pro</h2>
 <p>FF Sensi Pro is an independent fan-made utility. It is not affiliated with, endorsed by, or sponsored by Garena. Free Fire and related marks belong to their respective owners. The tool provides general recommendations for entertainment and personal experimentation; it does not access your game account, change game files, or guarantee gameplay results.</p>
 <p>We aim to make sensitivity settings easier to explore while being clear about the limits of automated recommendations. Read our <a href="/about.html">About Us</a> page to learn more, or use the <a href="/contact.html">Contact Us</a> page to send feedback about the website.</p>
 </section>
+
 <section class="content-section" aria-labelledby="faq-title">
 <h2 id="faq-title">Frequently Asked Questions</h2>
 <div class="faq-item"><h3>Are these settings guaranteed to give headshots?</h3><p>No. The generator provides a starting profile only. Aim and accuracy depend on practice, game conditions, HUD layout, and personal preference.</p></div>
@@ -138,8 +294,10 @@
 
 </main>
 
+<!-- UPDATED FOOTER -->
 <footer>
   <div class="wrap">
+
     <nav class="footer-links" aria-label="Footer navigation">
       <a href="/privacy.html">Privacy Policy</a>
       <a href="/terms.html">Terms &amp; Conditions</a>
@@ -147,7 +305,52 @@
       <a href="/contact.html">Contact Us</a>
       <a href="/cookies.html">Cookie Policy</a>
     </nav>
-    <p class="footer-copy">© 2026 FF SENSI PRO. All rights reserved.</p>
+
+    <div class="creator-footer">
+
+      <div class="social-icons">
+
+        <!-- YouTube -->
+        <a href="https://youtube.com/@stsuejb"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="STSUEJB YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+          </svg>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/suejb.1/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="STSUEJB Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/>
+          </svg>
+        </a>
+
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@ff.suejb"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="STSUEJB TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.6 6.1a5.8 5.8 0 0 1-3.6-3.6A6.7 6.7 0 0 1 15.7 1h-4v14.5a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1v-4.1a7 7 0 1 0 6 6.9V8.2a9.7 9.7 0 0 0 5.6 1.8V6a5.7 5.7 0 0 1-1.7.1Z"/>
+          </svg>
+        </a>
+
+      </div>
+
+      <div class="made-by">MADE BY STSUEJB</div>
+      <div class="creator-title">FOUNDER &amp; CEO</div>
+
+    </div>
+
+    <p class="footer-copy">
+      © 2026 FF SENSI PRO. All rights reserved.
+    </p>
+
   </div>
 </footer>
 
@@ -161,12 +364,14 @@ let copyText = '';
 const sensiLock = document.getElementById('sensiLock');
 const unlockSensi = document.getElementById('unlockSensi');
 let visitedTikTok = false;
+
 document.getElementById('tiktokFollow').addEventListener('click', () => {
   visitedTikTok = true;
   unlockSensi.disabled = false;
   unlockSensi.textContent = '🔓 UNLOCK SENSI';
   document.getElementById('unlockHint').textContent = 'Welcome back! Tap Unlock Sensi.';
 });
+
 unlockSensi.addEventListener('click', () => {
   if (!visitedTikTok || !copyText) return;
   sensiLock.classList.add('hidden');
@@ -192,6 +397,7 @@ const loadingFill = document.getElementById('loadingFill');
 const loadingPercent = document.getElementById('loadingPercent');
 let progressTimer;
 let progress = 0;
+
 function setProgress(value) {
   progress = Math.max(progress, Math.min(100, value));
   loadingFill.style.width = progress + '%';
@@ -200,6 +406,7 @@ function setProgress(value) {
     progress < 65 ? 'Calculating sensitivity...' :
     progress < 100 ? 'Preparing your settings...' : 'Settings ready!';
 }
+
 function startProgress(device) {
   clearInterval(progressTimer);
   progress = 0;
@@ -209,16 +416,16 @@ function startProgress(device) {
   loading.classList.remove('hidden');
   setProgress(3);
   progressTimer = setInterval(() => {
-    // Estimated progress while waiting; 100% only after the response arrives.
     const step = progress < 55 ? 4 : progress < 80 ? 2 : 0.5;
     setProgress(Math.min(92, progress + step));
   }, 320);
 }
-// Suggestions and basic brand/model consistency checks (not a complete device database).
+
 const brandSelect = document.getElementById('brand');
 const modelInput = document.getElementById('model');
 const modelSuggestions = document.getElementById('modelSuggestions');
 const modelError = document.getElementById('modelError');
+
 const modelsByBrand = {
   'Apple iPhone': ['iPhone 11','iPhone 12','iPhone 13','iPhone 13 Pro','iPhone 14','iPhone 14 Pro','iPhone 15','iPhone 15 Pro','iPhone 15 Pro Max','iPhone 16','iPhone 16 Pro','iPhone 16 Pro Max','iPhone 17','iPhone 17 Pro'],
   'Samsung': ['Galaxy A14','Galaxy A15','Galaxy A16','Galaxy A25','Galaxy A35','Galaxy A54','Galaxy A55','Galaxy S21','Galaxy S22','Galaxy S23','Galaxy S24','Galaxy S24 Ultra','Galaxy S25','Galaxy S25 Ultra','Galaxy Z Flip6'],
@@ -234,6 +441,7 @@ const modelsByBrand = {
   'Tecno': ['Tecno Spark 10','Tecno Spark 20','Tecno Spark 30','Tecno Camon 20','Tecno Camon 30','Tecno Pova 6'],
   'Motorola': ['Moto G54','Moto G84','Moto G Power','Motorola Edge 40','Motorola Edge 50','Moto G Stylus']
 };
+
 const brandPatterns = {
   'Apple iPhone': /^iphone\s+(?:se(?:\s*\(?\d{4}\)?)?|(?:\d{1,2})(?:\s|$))/i,
   'Samsung': /^(?:samsung\s+)?(?:galaxy\s+)?(?:[aszfm]\d{1,3}\b|galaxy\s+(?:[aszfm]\d{1,3}\b|note\s*\d+|z\s*(?:flip|fold)\s*\d*|s\d+)|note\s*\d+|z\s*(?:flip|fold)\s*\d*)/i,
@@ -249,6 +457,7 @@ const brandPatterns = {
   'Tecno': /^(?:tecno\s+)?(?:spark\s*\d+|camon\s*\d+|pova\s*\d+|phantom\s*\w+)/i,
   'Motorola': /^(?:motorola\s+)?(?:moto\s*[ge]\w+|edge\s*\d+|razr\s*\w+)/i
 };
+
 function validatePhoneModel() {
   const brand = brandSelect.value;
   const model = modelInput.value.trim();
@@ -259,6 +468,7 @@ function validatePhoneModel() {
   modelError.classList.toggle('hidden', ok);
   return ok;
 }
+
 brandSelect.addEventListener('change', () => {
   modelInput.value = '';
   modelSuggestions.replaceChildren();
@@ -270,15 +480,19 @@ brandSelect.addEventListener('change', () => {
   modelInput.placeholder = (modelsByBrand[brandSelect.value] || [])[0] || 'Enter your phone model';
   validatePhoneModel();
 });
+
 modelInput.addEventListener('input', validatePhoneModel);
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (!validatePhoneModel()) { modelInput.reportValidity(); return; }
-  
-if (typeof gtag === 'function') {
-  gtag('event', 'generate_click');
-}
+  if (!validatePhoneModel()) {
+    modelInput.reportValidity();
+    return;
+  }
+
+  if (typeof gtag === 'function') {
+    gtag('event', 'generate_click');
+  }
 
   const brand = document.getElementById('brand').value;
   const model = document.getElementById('model').value.trim();
@@ -287,6 +501,7 @@ if (typeof gtag === 'function') {
   const refreshRate = document.getElementById('hz').value;
   const playStyle = document.getElementById('style').value;
   const scale = document.getElementById('scale').value;
+
   generateButton.disabled = true;
   generateButton.textContent = '⏳ FINDING SENSITIVITY...';
   output.classList.add('hidden');
@@ -299,46 +514,62 @@ if (typeof gtag === 'function') {
   copyButton.disabled = true;
   copyText = '';
   startProgress(`${brand} ${model}`);
+
   try {
     const response = await fetch('/api/generate', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({brand, model, ram, refreshRate, playStyle, scale})
     });
+
     const data = await response.json();
+
     if (!response.ok || !data.success || !data.settings) {
       throw new Error(data.error || 'Sensitivity service is unavailable.');
     }
+
     const items = settingsFields.map(field => {
       const value = Number(data.settings[field.key]);
       if (!Number.isFinite(value)) throw new Error('Incomplete settings. Please retry.');
       return {...field, value:Math.round(value), limit:field.limit || Number(scale), suffix:field.suffix || ''};
     });
+
     items.forEach(item => {
       const box = document.createElement('div');
       box.className = 'metric';
+
       const head = document.createElement('div');
       head.className = 'metric-head';
+
       const label = document.createElement('span');
       label.textContent = item.name;
+
       const value = document.createElement('strong');
       value.textContent = item.value + item.suffix;
+
       head.append(label, value);
+
       const track = document.createElement('div');
       track.className = 'track';
+
       const fill = document.createElement('div');
       fill.className = 'fill';
       fill.style.width = Math.max(0, Math.min(100, item.value / item.limit * 100)) + '%';
+
       track.append(fill);
       box.append(head, track);
       results.append(box);
     });
+
     document.getElementById('deviceLabel').textContent = `${brand} ${model} • ${ram} GB RAM • ${refreshRate} Hz • ${playStyle.toUpperCase()} • Estimated settings`;
+
     copyText = `FF SENSI PRO — ${brand} ${model}\n` + items.map(item => `${item.name}: ${item.value}${item.suffix}`).join('\n');
     copyButton.disabled = false;
+
     if (typeof gtag === 'function') {
       gtag('event', 'generate_success');
     }
+
     clearInterval(progressTimer);
     setProgress(100);
     await new Promise(resolve => setTimeout(resolve, 450));
@@ -346,12 +577,14 @@ if (typeof gtag === 'function') {
     document.getElementById('sensiLockDevice').textContent = `Your settings for ${brand} ${model} are ready.`;
     sensiLock.classList.remove('hidden');
     sensiLock.scrollIntoView({behavior:'smooth', block:'start'});
+
   } catch (error) {
     clearInterval(progressTimer);
     loading.classList.add('hidden');
     output.classList.remove('hidden');
     document.getElementById('deviceLabel').textContent = '⚠️ ' + (error.message || 'Unable to generate settings. Please try again.');
     output.scrollIntoView({behavior:'smooth', block:'start'});
+
   } finally {
     generateButton.disabled = false;
     generateButton.textContent = '⚡ GENERATE SENSITIVITY';
@@ -360,14 +593,18 @@ if (typeof gtag === 'function') {
 
 copyButton.addEventListener('click', async () => {
   if (!copyText) return;
+
   try {
     await navigator.clipboard.writeText(copyText);
     copyButton.textContent = '✓ Copied!';
-    setTimeout(() => {copyButton.textContent = '📋 Copy All Settings';}, 1800);
+    setTimeout(() => {
+      copyButton.textContent = '📋 Copy All Settings';
+    }, 1800);
   } catch {
     window.prompt('Copy these settings:', copyText);
   }
 });
 </script>
+
 </body>
 </html>
